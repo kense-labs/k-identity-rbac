@@ -1,0 +1,8 @@
+{
+  "scope": "基于角色的访问控制（RBAC）：支持角色继承等级（admin > editor > viewer）与显式资源操作授权，未知主体默认拒绝。",
+  "domain": "未知/低权限/高权限角色、读/写/删除操作及资源通配授权组合。",
+  "mutant": [
+    "r_rank >= req_rank",
+    "r_rank > req_rank"
+  ]
+}
