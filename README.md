@@ -1,6 +1,6 @@
 # k-identity-rbac
 
-K0494 · 角色权限 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0494 · 角色权限 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 基于角色的访问控制（RBAC）：支持角色继承等级（admin > editor > viewer）与显式资源操作授权，未知主体默认拒绝。
 
@@ -11,7 +11,7 @@ K0494 · 角色权限 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_rbac;`：
 
 ```sh
-k add kense-labs/k-identity-rbac --version "^0.1.0"
+k add kense-labs/k-identity-rbac --version "^0.1.1"
 k lock
 k audit
 ```
