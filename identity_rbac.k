@@ -1,6 +1,6 @@
 namespace identity_rbac;
 import std;
-import .internal.core;
+import .internal.identity_rbac_core;
 
 struct RbacDecision {
     ok:         bool = false,
@@ -24,11 +24,11 @@ fn permits(
     action:    const u8[:],
     suspended: bool,
 ) -> RbacDecision {
-    let r_rank = core::role_rank(role);
+    let r_rank = identity_rbac_core::role_rank(role);
     if principal.len == 0 || r_rank == 0 || suspended {
         return RbacDecision { ok: false, rc: 1, allowed: false, role_level: r_rank };
     }
-    let req_rank = core::action_rank(action);
+    let req_rank = identity_rbac_core::action_rank(action);
     if resource.len == 0 || req_rank == 0 {
         return RbacDecision { ok: false, rc: 2, allowed: false, role_level: r_rank };
     }

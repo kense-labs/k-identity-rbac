@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_rbac_core;
 import std;
 
 // Role hierarchy rank: 0=unknown, 1=viewer, 2=editor, 3=admin
