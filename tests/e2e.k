@@ -19,5 +19,15 @@ fn main() {
     // 03: viewer read boundary
     let r3 = identity_rbac::permits("bob", "viewer", "doc:1", "read", false);
     assert(r3.ok && r3.allowed);
+    // diagnostic coverage
+    assert(identity_rbac::rbac_diagnostic(0) == "ok");
+    assert(identity_rbac::rbac_diagnostic(1) == "unknown_principal_or_role_denied");
+    assert(identity_rbac::rbac_diagnostic(2) == "invalid_resource_or_action");
+    assert(identity_rbac::rbac_diagnostic(3) == "insufficient_role_privilege");
+    assert(identity_rbac::rbac_diagnostic(99) == "unknown_rbac_error");
+    assert(identity_rbac::rbac_diagnostic(-1) == "unknown_rbac_error");
+    // edge coverage
+    let e4 = identity_rbac::permits("alice", "admin", "doc:1", "purge", false);
+    assert(!e4.ok && e4.rc == 2 && identity_rbac::rbac_diagnostic(e4.rc) == "invalid_resource_or_action");
     print("E2E OK");
 }
