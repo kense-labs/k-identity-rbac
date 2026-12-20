@@ -1,9 +1,35 @@
 # k-identity-rbac
 
-**规划中 · Planned** · K0494 · P3 · [MIT](LICENSE)
+K0494 · 角色权限 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的角色权限库，属于「网络服务 / 身份与授权」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+基于角色的访问控制（RBAC）：支持角色继承等级（admin > editor > viewer）与显式资源操作授权，未知主体默认拒绝。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/identity.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`identity_rbac.k`](identity_rbac.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_rbac;`：
+
+```sh
+k add kense-labs/k-identity-rbac --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](identity_rbac.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：未知/低权限/高权限角色、读/写/删除操作及资源通配授权组合。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
