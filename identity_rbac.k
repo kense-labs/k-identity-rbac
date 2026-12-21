@@ -9,7 +9,7 @@ struct RbacDecision {
     role_level: i64  = 0,
 }
 
-fn rbac_diagnostic(rc: i64) -> const u8[:] {
+inline fn rbac_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_principal_or_role_denied"; }
     if rc == 2 { return "invalid_resource_or_action"; }
@@ -17,7 +17,7 @@ fn rbac_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_rbac_error";
 }
 
-fn permits(
+inline fn permits(
     principal: const u8[:],
     role:      const u8[:],
     resource:  const u8[:],
